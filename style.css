@@ -1,0 +1,221 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: 'Permanent Marker', cursive;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,255,255,0.25), transparent 40%),
+    radial-gradient(circle at 50% 20%, #7fd4ff, #1b2a38 85%);
+
+  transition: background 0.6s ease;
+}
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.4));
+
+  pointer-events: none;
+  z-index: 1;
+}
+.sky {
+  pointer-events: none;
+
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.sun {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+
+  background: #ffd54f;
+
+  top: 80px;
+  right: 140px;
+  box-shadow:
+    0 0 40px rgba(255,213,79,0.9),
+    0 0 80px rgba(255,213,79,0.6),
+    0 0 160px rgba(255,213,79,0.3),
+    0 0 260px rgba(255,213,79,0.15);
+
+  animation: sunPulse 10s ease-in-out infinite;
+}
+.sun::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,213,79,0.4), transparent 70%);
+}
+@keyframes sunPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+.cloud {
+  position: absolute;
+  width: 140px;
+  height: 50px;
+
+  background: rgba(255,255,255,0.95);
+  border-radius: 80px;
+  box-shadow:
+    30px 10px 0 10px rgba(255,255,255,0.95),
+    70px 0px 0 18px rgba(255,255,255,0.9),
+    50px -15px 0 12px rgba(255,255,255,0.92);
+
+  filter: blur(1px);
+  opacity: 0.85;
+
+  animation: drift linear infinite;
+}
+.cloud1 { top: 120px; animation: drift 60s linear infinite; }
+.cloud2 { top: 260px; animation: drift 80s linear infinite; opacity: 0.75; }
+.cloud3 { top: 400px; animation: drift 100s linear infinite; opacity: 0.65; }
+
+@keyframes drift {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(120vw); }
+}
+.machine {
+  position: relative;
+  z-index: 2;
+
+  width: 920px;
+  height: 520px;
+
+  display: flex;
+  gap: 20px;
+
+  padding: 20px;
+  border-radius: 24px;
+
+  background:
+    linear-gradient(145deg, #ff8c8c, #d95a5a);
+
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.35),
+    inset 0 3px 10px rgba(255,255,255,0.25),
+    inset 0 -5px 20px rgba(0,0,0,0.4);
+}
+.left {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.screen {
+  padding: 18px;
+  border-radius: 14px;
+
+  background: rgba(0,0,0,0.35);
+
+  color: white;
+  text-align: center;
+
+  box-shadow:
+    inset 0 5px 15px rgba(0,0,0,0.6),
+    0 0 10px rgba(0,0,0,0.3);
+}
+.knob {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 30% 30%, #ffffff, #777);
+
+  box-shadow:
+    inset 0 3px 6px rgba(255,255,255,0.4),
+    inset 0 -4px 8px rgba(0,0,0,0.6),
+    0 6px 10px rgba(0,0,0,0.4);
+
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.canvas {
+  width: 70%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+
+  gap: 14px;
+}
+.pad {
+  border-radius: 16px;
+  cursor: pointer;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.15s ease;
+
+  box-shadow:
+    inset 0 -6px 0 rgba(0,0,0,0.4),
+    inset 0 3px 6px rgba(255,255,255,0.2),
+    0 10px 20px rgba(0,0,0,0.3);
+}
+.pad::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 40%;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+
+  opacity: 0.35;
+}
+.pad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: 16px;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+}
+.pad.active {
+  transform: scale(0.93);
+
+  box-shadow:
+    0 0 20px rgba(255,255,255,0.6),
+    0 0 40px currentColor,
+    0 0 80px currentColor,
+    0 0 120px currentColor,
+    inset 0 -6px 0 rgba(0,0,0,0.4);
+}
+.p1 { background: #ff4f9a; }
+.p2 { background: #33d9ff; }
+.p3 { background: #ffbf66; }
+.p4 { background: #8cff8c; }
+.p5 { background: #7a6cff; }
+.p6 { background: #ff7f7f; }
+.p7 { background: #5edbd4; }
+.p8 { background: #f7d9a1; }
+.p9 { background: #5fd9ff; }
+.p10 { background: #ffb3f3; }
+.p11 { background: #2ed9a8; }
+.p12 { background: #ffd166; }
